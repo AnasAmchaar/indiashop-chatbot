@@ -1,0 +1,16 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+pydantic==2.10.4
+pydantic-settings==2.7.0
+httpx==0.28.1
+minio==7.2.12
+python-multipart==0.0.20
+psycopg[binary]==3.2.3
+reportlab==4.2.5
+prometheus-fastapi-instrumentator==7.0.0
+slowapi==0.1.9
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+structlog==24.4.0
+pytest==8.3.4

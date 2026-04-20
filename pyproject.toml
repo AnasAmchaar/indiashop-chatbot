@@ -1,0 +1,26 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+  "data/knowledge_base",
+  "docs",
+]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle
+  "F",   # pyflakes
+  "I",   # isort
+  "W",   # warnings
+  "UP",  # pyupgrade
+  "B",   # bugbear
+]
+ignore = [
+  "E501",  # line length (handled by format)
+  "B008",  # FastAPI Depends() in defaults is idiomatic
+  "E712",  # comparison to False needed for SQLAlchemy expressions
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["E501", "F401"]
+"services/chatbot/app/streamlit_app.py" = ["E402"]

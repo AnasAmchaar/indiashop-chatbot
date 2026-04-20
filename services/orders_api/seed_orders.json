@@ -1,0 +1,186 @@
+[
+  {
+    "id": "12345",
+    "customer_email": "alice.martin@example.com",
+    "customer_name": "Alice Martin",
+    "shipping_address": "12 rue de la Paix, 75002 Paris, France",
+    "status": "en_preparation",
+    "payment_method": "CB Visa",
+    "payment_status": "ok",
+    "total_amount": 79.90,
+    "created_at_offset_days": -1,
+    "notes": "Commande type en préparation - cas simple de suivi",
+    "items": [
+      {"sku": "TSH-001", "name": "T-shirt coton bio - Taille M", "quantity": 1, "unit_price": 29.90, "item_status": "en_preparation"},
+      {"sku": "SNK-042", "name": "Sneakers urbaines blanches - 42", "quantity": 1, "unit_price": 49.90, "item_status": "en_preparation"}
+    ],
+    "shipments": [
+      {"carrier": "Colissimo", "tracking_number": "PENDING", "tracking_url": "https://www.laposte.fr/outils/suivre-vos-envois", "status": "en_preparation", "estimated_delivery_offset_days": 3}
+    ]
+  },
+  {
+    "id": "12346",
+    "customer_email": "bruno.durand@example.com",
+    "customer_name": "Bruno Durand",
+    "shipping_address": "45 avenue Victor Hugo, 69002 Lyon, France",
+    "status": "expedie",
+    "payment_method": "PayPal",
+    "payment_status": "ok",
+    "total_amount": 134.70,
+    "created_at_offset_days": -5,
+    "notes": "Livraison partielle : 2 articles reçus sur 3 (un en rupture, expédition fractionnée)",
+    "items": [
+      {"sku": "BK-018", "name": "Livre - Python pour les data scientists", "quantity": 1, "unit_price": 39.90, "item_status": "livre", "shipment_index": 0},
+      {"sku": "MUG-003", "name": "Mug céramique noire 350ml", "quantity": 1, "unit_price": 14.90, "item_status": "livre", "shipment_index": 0},
+      {"sku": "HP-077", "name": "Casque audio sans fil noir", "quantity": 1, "unit_price": 79.90, "item_status": "en_preparation", "shipment_index": 1}
+    ],
+    "shipments": [
+      {"carrier": "Chronopost", "tracking_number": "XK293847102FR", "tracking_url": "https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT=XK293847102FR", "status": "livre", "estimated_delivery_offset_days": -1, "delivered_at_offset_days": -1, "delivery_note": "Remis au destinataire"},
+      {"carrier": "Chronopost", "tracking_number": "PENDING", "tracking_url": "https://www.chronopost.fr/tracking-no-cms/suivi-page", "status": "en_preparation", "estimated_delivery_offset_days": 3, "delivery_note": "Article en rupture temporaire, expédition séparée prévue"}
+    ]
+  },
+  {
+    "id": "12347",
+    "customer_email": "claire.petit@example.com",
+    "customer_name": "Claire Petit",
+    "shipping_address": "8 boulevard Saint-Michel, 13001 Marseille, France",
+    "status": "livre",
+    "payment_method": "CB Mastercard",
+    "payment_status": "ok",
+    "total_amount": 59.90,
+    "created_at_offset_days": -7,
+    "notes": "Colis marqué livré par le transporteur mais client affirme ne pas l'avoir reçu - cas litige",
+    "items": [
+      {"sku": "BAG-012", "name": "Sac à dos nylon imperméable", "quantity": 1, "unit_price": 59.90, "item_status": "livre", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Mondial Relay", "tracking_number": "12MR847201", "tracking_url": "https://www.mondialrelay.fr/suivi-de-colis", "status": "livre", "estimated_delivery_offset_days": -2, "delivered_at_offset_days": -2, "delivery_note": "Déposé chez voisin - signature illisible"}
+    ]
+  },
+  {
+    "id": "12348",
+    "customer_email": "david.leroy@example.com",
+    "customer_name": "David Leroy",
+    "shipping_address": "22 rue des Lilas, 33000 Bordeaux, France",
+    "status": "expedie",
+    "payment_method": "CB Visa",
+    "payment_status": "double_preleve",
+    "total_amount": 149.80,
+    "created_at_offset_days": -3,
+    "notes": "Double prélèvement confirmé (au-delà de 7 jours) - nécessite ouverture ticket",
+    "items": [
+      {"sku": "JKT-055", "name": "Veste mi-saison bleu marine - L", "quantity": 1, "unit_price": 89.90, "item_status": "expedie", "shipment_index": 0},
+      {"sku": "SCF-021", "name": "Écharpe laine grise", "quantity": 1, "unit_price": 59.90, "item_status": "expedie", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Colissimo", "tracking_number": "6A27849302JK", "tracking_url": "https://www.laposte.fr/outils/suivre-vos-envois", "status": "en_transit", "estimated_delivery_offset_days": 2}
+    ]
+  },
+  {
+    "id": "12349",
+    "customer_email": "elodie.bernard@example.com",
+    "customer_name": "Élodie Bernard",
+    "shipping_address": "14 cours Jean Jaurès, 38000 Grenoble, France",
+    "status": "en_attente",
+    "payment_method": "CB Visa",
+    "payment_status": "refuse",
+    "total_amount": 42.50,
+    "created_at_offset_days": 0,
+    "notes": "Paiement refusé (3D Secure non validé) - aucun prélèvement",
+    "items": [
+      {"sku": "TSH-005", "name": "T-shirt vintage rétro - S", "quantity": 1, "unit_price": 22.60, "item_status": "en_preparation"},
+      {"sku": "CAP-009", "name": "Casquette brodée logo", "quantity": 1, "unit_price": 19.90, "item_status": "en_preparation"}
+    ],
+    "shipments": []
+  },
+  {
+    "id": "12350",
+    "customer_email": "florent.roux@example.com",
+    "customer_name": "Florent Roux",
+    "shipping_address": "5 rue Pasteur, 20000 Ajaccio, Corse, France",
+    "status": "expedie",
+    "payment_method": "PayPal",
+    "payment_status": "ok",
+    "total_amount": 114.80,
+    "created_at_offset_days": -4,
+    "notes": "Livraison en Corse - délai étendu + surcoût",
+    "items": [
+      {"sku": "PANTS-030", "name": "Pantalon chino beige - 40", "quantity": 1, "unit_price": 54.90, "item_status": "expedie", "shipment_index": 0},
+      {"sku": "BELT-014", "name": "Ceinture cuir marron", "quantity": 1, "unit_price": 24.90, "item_status": "expedie", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Colissimo Outre-mer", "tracking_number": "CA58473021OM", "tracking_url": "https://www.laposte.fr/outils/suivre-vos-envois", "status": "en_transit", "estimated_delivery_offset_days": 2}
+    ]
+  },
+  {
+    "id": "12351",
+    "customer_email": "gabrielle.moreau@example.com",
+    "customer_name": "Gabrielle Moreau",
+    "shipping_address": "3 rue des Palmiers, 97200 Fort-de-France, Martinique",
+    "status": "expedie",
+    "payment_method": "CB Mastercard",
+    "payment_status": "ok",
+    "total_amount": 212.80,
+    "created_at_offset_days": -6,
+    "notes": "Livraison DOM-TOM (Martinique)",
+    "items": [
+      {"sku": "TAB-099", "name": "Tablette 10 pouces 128Go", "quantity": 1, "unit_price": 199.90, "item_status": "expedie", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Colissimo Outre-mer", "tracking_number": "DOM29348570FR", "tracking_url": "https://www.laposte.fr/outils/suivre-vos-envois", "status": "en_transit", "estimated_delivery_offset_days": 5}
+    ]
+  },
+  {
+    "id": "12352",
+    "customer_email": "hugo.fontaine@example.com",
+    "customer_name": "Hugo Fontaine",
+    "shipping_address": "27 rue de la République, 59000 Lille, France",
+    "status": "en_attente",
+    "payment_method": "CB Visa",
+    "payment_status": "ok",
+    "total_amount": 34.90,
+    "created_at_offset_days": 0,
+    "notes": "Commande fraîche, annulation encore possible",
+    "items": [
+      {"sku": "BK-022", "name": "Livre - Clean Architecture", "quantity": 1, "unit_price": 34.90, "item_status": "en_preparation"}
+    ],
+    "shipments": []
+  },
+  {
+    "id": "12353",
+    "customer_email": "ines.dubois@example.com",
+    "customer_name": "Inès Dubois",
+    "shipping_address": "9 place Bellecour, 69002 Lyon, France",
+    "status": "livre",
+    "payment_method": "Apple Pay",
+    "payment_status": "ok",
+    "total_amount": 89.80,
+    "created_at_offset_days": -10,
+    "notes": "Commande livrée sans problème - cas de retour possible",
+    "items": [
+      {"sku": "SHO-077", "name": "Chaussures running femme - 38", "quantity": 1, "unit_price": 89.80, "item_status": "livre", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Mondial Relay", "tracking_number": "MR77321847", "tracking_url": "https://www.mondialrelay.fr/suivi-de-colis", "status": "livre", "estimated_delivery_offset_days": -4, "delivered_at_offset_days": -4, "delivery_note": "Retrait point relais"}
+    ]
+  },
+  {
+    "id": "12354",
+    "customer_email": "julien.blanc@example.com",
+    "customer_name": "Julien Blanc",
+    "shipping_address": "1 avenue des Champs-Élysées, 75008 Paris, France",
+    "status": "expedie",
+    "payment_method": "CB Visa",
+    "payment_status": "ok",
+    "total_amount": 349.80,
+    "created_at_offset_days": -9,
+    "notes": "Livraison en retard - date promise dépassée de 3 jours",
+    "items": [
+      {"sku": "WCH-150", "name": "Montre connectée sport", "quantity": 1, "unit_price": 249.90, "item_status": "expedie", "shipment_index": 0},
+      {"sku": "STRP-021", "name": "Bracelet supplémentaire silicone", "quantity": 1, "unit_price": 19.90, "item_status": "expedie", "shipment_index": 0}
+    ],
+    "shipments": [
+      {"carrier": "Chronopost", "tracking_number": "CH99384720LATE", "tracking_url": "https://www.chronopost.fr/tracking-no-cms/suivi-page", "status": "en_transit", "estimated_delivery_offset_days": -3, "delivery_note": "Retard transporteur signalé"}
+    ]
+  }
+]
