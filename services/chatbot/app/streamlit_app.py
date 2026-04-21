@@ -1,8 +1,7 @@
 """Streamlit chat UI for INDIAShop's agentic RAG chatbot.
 
 Layout:
-    Sidebar  : branding, email-OTP login, past conversations, lang switch,
-               diagnostics, new-chat button.
+    Sidebar  : branding, lang switch, diagnostics, new-chat button.
     Main     : header, empty-state chips + greeting, chat transcript with rich
                tool cards, feedback buttons, copy-answer, typing indicator.
 
@@ -36,7 +35,6 @@ from app.api_client import orders as orders_client  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.ingestion.ingest import ingest  # noqa: E402
 from app.ui import cards as ui_cards  # noqa: E402
-from app.ui.auth import render_sidebar_auth  # noqa: E402
 from app.ui.branding import render_header  # noqa: E402
 from app.ui.feedback import render_feedback  # noqa: E402
 from app.ui.history import render_sidebar_history  # noqa: E402
@@ -219,8 +217,6 @@ with st.sidebar:
     render_header(tagline="Powered by LangGraph + Groq + Pinecone")
 
     lang = language_switch()
-    st.markdown("---")
-    render_sidebar_auth(lang)
 
     st.markdown("---")
     kb_size = bootstrap_kb()
