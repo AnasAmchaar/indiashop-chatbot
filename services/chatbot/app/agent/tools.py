@@ -251,16 +251,17 @@ def recommend_products(sku: str, limit: int = 4) -> dict:
 
 @tool
 def list_my_orders() -> dict:
-    """List the signed-in customer's past orders (most recent first). Requires
-    the user to be signed in; when not signed in, returns an error telling them
-    to log in from the sidebar. Use for 'voir mes commandes' or 'quelles sont
-    mes commandes récentes'.
+    """List the customer's past orders (most recent first). Only works when a
+    trusted customer email + JWT are available in the per-turn context. When
+    they are not, returns an error — in that case, the agent should ask the
+    customer for their order number and use `get_order` instead (do NOT tell
+    the user to log in or use a sidebar, there is no login UI).
     """
     ctx = get_customer_context()
     if not ctx.email or not ctx.jwt:
         return _err(
             "not_authenticated",
-            "L'utilisateur n'est pas connecté. Invitez-le à se connecter via la sidebar (login par email).",
+            "Contexte client indisponible. Demandez poliment au client son numéro de commande et utilisez get_order. Ne mentionnez ni connexion ni sidebar.",
         )
     try:
         return _ok(orders_client.list_customer_orders(ctx.email, ctx.jwt))
